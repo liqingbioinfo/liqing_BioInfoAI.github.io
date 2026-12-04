@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Qing Li, Ph.D. &mdash; Computational Oncology &amp; Statistical Genetics</title>
+<meta content="Qing Li, PhD - Postdoctoral Research Fellow at Vanderbilt University Medical Center. Computational oncology, statistical genetics, multi-omics integration, single-cell and spatial omics, machine learning for genomics." name="description"/>
+<meta content="Qing Li, bioinformatics, computational oncology, statistical genetics, TWAS, GWAS, multi-omics, single-cell, spatial transcriptomics, machine learning" name="keywords"/>
+<meta content="Qing Li" name="author"/>
+<meta property="og:title" content="Qing Li, Ph.D. — Computational Oncology &amp; Statistical Genetics"/>
+<meta property="og:description" content="Computational and statistical methods turning large-scale genomic and clinical data into interpretable biology."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="assets/qing.jpg"/>
+<style>
+    :root{
+      --bg:#f7fafc; --bg2:#eef2ff; --card:#ffffff;
+      --text:#0f172a; --muted:#475569; --line:rgba(15,23,42,0.12);
+      --accent:#0d9488; --accent2:#4f46e5;
+      --shadow:0 14px 40px rgba(2,6,23,0.08);
+      --radius:18px; --maxw:1100px;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 15% 0%, rgba(13,148,136,0.14), transparent 55%),
+        radial-gradient(900px 650px at 85% 10%, rgba(79,70,229,0.14), transparent 55%),
+        radial-gradient(900px 700px at 50% 100%, rgba(16,185,129,0.10), transparent 55%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+      min-height:100vh;
+    }
+    a{color:var(--accent); text-decoration:none;}
+    a:hover{text-decoration:underline;}
+
+    .nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.80);
+      backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+    .nav-inner{max-width:var(--maxw); margin:0 auto; padding:12px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;}
+    .brand{display:flex; align-items:center; gap:12px; min-width:230px;}
+    .logo{width:36px; height:36px; border-radius:12px;
+      background:linear-gradient(135deg, rgba(13,148,136,0.95), rgba(79,70,229,0.95));
+      box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:800; font-size:0.95rem; letter-spacing:-0.5px;}
+    .brand strong{font-weight:800; letter-spacing:-0.2px;}
+    .brand span{color:var(--muted); font-size:0.9rem; line-height:1.2; display:block;}
+    .menu{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;}
+    .menu a{padding:8px 10px; border-radius:12px; color:var(--muted);
+      border:1px solid transparent; font-weight:600; font-size:0.93rem;}
+    .menu a:hover{color:var(--text); border-color:var(--line);
+      background:rgba(15,23,42,0.04); text-decoration:none;}
+
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:22px 18px 70px;}
+    .card{background:var(--card); border:1px solid var(--line);
+      border-radius:var(--radius); box-shadow:var(--shadow);}
+
+    .hero{padding:28px 0 8px; display:grid; grid-template-columns:1.25fr 0.75fr;
+      gap:16px; align-items:start;}
+    @media (max-width:920px){ .hero{grid-template-columns:1fr;} .brand{min-width:unset;} }
+    .hero-main{padding:26px; position:relative; overflow:hidden;}
+    .hero-main:before{content:""; position:absolute; inset:-130px -170px auto auto;
+      width:420px; height:420px;
+      background:radial-gradient(circle at 30% 30%, rgba(13,148,136,0.20), transparent 55%),
+                 radial-gradient(circle at 70% 70%, rgba(79,70,229,0.18), transparent 55%);
+      transform:rotate(16deg); pointer-events:none;}
+    h1{margin:0 0 6px; font-size:clamp(2rem,3.6vw,3rem); letter-spacing:-0.8px;}
+    .role{margin:0 0 12px; color:var(--text); font-weight:700; font-size:1.05rem;}
+    .subtitle{margin:0; color:var(--muted); font-size:1.03rem; line-height:1.65;}
+
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:8px 10px;
+      border-radius:999px; border:1px solid var(--line); background:rgba(15,23,42,0.02);
+      color:var(--muted); font-size:0.9rem; font-weight:650; white-space:nowrap;}
+    .dot{width:9px; height:9px; border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));}
+
+    .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(15,23,42,0.02); color:var(--text); font-weight:750; cursor:pointer;}
+    .btn.primary{background:linear-gradient(135deg, rgba(13,148,136,0.16), rgba(79,70,229,0.14));
+      border-color:rgba(15,23,42,0.14);}
+    .btn:hover{filter:brightness(1.02); text-decoration:none;}
+
+    .hero-side{padding:20px;}
+    .pi-card{display:flex; gap:14px; align-items:center; padding:12px; border-radius:16px;
+      border:1px solid var(--line); background:rgba(15,23,42,0.02);}
+    .pi-photo{width:78px; height:78px; border-radius:18px; object-fit:cover;
+      border:1px solid rgba(15,23,42,0.10);}
+    .pi-card b{display:block; font-size:1.02rem;}
+    .pi-card small{color:var(--muted);}
+    .kv{display:grid; gap:10px; margin-top:14px; color:var(--muted);
+      font-size:0.96rem; line-height:1.45;}
+    .kv div{padding:10px 12px; border-radius:14px; border:1px solid var(--line);
+      background:rgba(15,23,42,0.02);}
+    .kv b{color:var(--text);}
+
+    .statrow{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px;}
+    @media (max-width:920px){ .statrow{grid-template-columns:repeat(2,1fr);} }
+    .stat{padding:14px; border-radius:16px; border:1px solid var(--line);
+      background:rgba(15,23,42,0.02); text-align:center;}
+    .stat b{display:block; font-size:1.6rem; letter-spacing:-0.5px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .stat small{color:var(--muted); font-size:0.86rem; line-height:1.3; display:block; margin-top:2px;}
+
+    .section{margin-top:18px; padding:22px;}
+    .section h2{margin:0 0 10px; font-size:1.4rem; letter-spacing:-0.3px;}
+    .section > p{margin:0; color:var(--muted); line-height:1.65;}
+
+    .grid{display:grid; gap:14px; grid-template-columns:repeat(12,1fr); margin-top:14px;}
+    .col-6{grid-column:span 6;} .col-4{grid-column:span 4;} .col-12{grid-column:span 12;}
+    @media (max-width:920px){ .col-6,.col-4{grid-column:span 12;} }
+
+    .mini{padding:16px; border-radius:16px; border:1px solid var(--line);
+      background:rgba(15,23,42,0.02);}
+    .mini h4{margin:0 0 8px; font-size:1.05rem; letter-spacing:-0.2px;}
+    .mini p{margin:0; color:var(--muted); line-height:1.55; font-size:0.97rem;}
+    .list{margin:12px 0 0; padding-left:18px; color:var(--muted); line-height:1.7;}
+
+    .badge{display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted); font-size:0.8rem;
+      font-family:var(--mono); background:rgba(15,23,42,0.02);}
+
+    .tagrow{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px;}
+    .tag{padding:4px 9px; border-radius:8px; border:1px solid var(--line);
+      background:rgba(255,255,255,0.7); color:var(--muted);
+      font-size:0.84rem; font-family:var(--mono);}
+
+    .publist{margin:14px 0 0; padding-left:20px; color:var(--muted); line-height:1.6;}
+    .publist li{margin:12px 0;}
+    .pub-title{font-weight:700; color:var(--text); margin-bottom:3px; line-height:1.4;}
+    .pub-authors{color:var(--muted); font-size:0.95rem; margin-bottom:3px;}
+    .pub-authors b{color:var(--text);}
+    .pub-meta{color:var(--muted); font-size:0.93rem;}
+    .pub-meta .venue{font-weight:650; color:var(--text);}
+    .subhead{margin:22px 0 0; font-size:1.05rem; letter-spacing:-0.2px;}
+
+    .gallery{display:grid; gap:12px; grid-template-columns:repeat(12,1fr); margin-top:14px;}
+    .gitem{grid-column:span 4; border-radius:16px; border:1px solid var(--line);
+      overflow:hidden; background:rgba(15,23,42,0.02);}
+    .gitem img{width:100%; height:220px; object-fit:cover; display:block;}
+    .gph{height:220px; display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:16px; color:var(--muted); font-size:0.9rem;
+      font-family:var(--mono); line-height:1.5;
+      background:linear-gradient(135deg, rgba(13,148,136,0.10), rgba(79,70,229,0.10));
+      border-bottom:1px dashed var(--line);}
+    .gcap{padding:10px 12px; color:var(--muted); font-size:0.93rem; line-height:1.4;}
+    @media (max-width:920px){ .gitem{grid-column:span 12;} }
+
+    footer{max-width:var(--maxw); margin:28px auto 0; padding:18px; color:var(--muted);
+      text-align:center; border-top:1px solid var(--line);}
+    .footlinks{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:8px;}
+    .footlinks a{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<div class="nav">
+<div class="nav-inner">
+<div class="brand">
+<div aria-hidden="true" class="logo">QL</div>
+<div>
+<strong>Qing Li, Ph.D.</strong>
+<span>Computational oncology &bull; Statistical genetics &bull; Multi-omics &bull; AI</span>
+</div>
+</div>
+<nav aria-label="Primary" class="menu">
+<a href="#about">About</a>
+<a href="#research">Research</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#publications">Publications</a>
+<a href="#talks">Talks</a>
+<a href="#teaching">Teaching</a>
+<a href="#collaborations">Collaborations</a>
+<a href="#sponsorship">Sponsorship</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</div>
+
+<div class="wrap">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="about">
+<div class="card hero-main">
+<h1>Qing <span style="background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Li</span>, Ph.D.</h1>
+<p class="role">Postdoctoral Research Fellow &middot; Vanderbilt University Medical Center</p>
+<p class="subtitle">
+I build computational and statistical methods that turn large-scale genomic and clinical data into
+interpretable biology. My work integrates GWAS, TWAS, QTLs, single-cell and spatial omics, and
+electronic health records to identify cancer susceptibility genes, therapeutic targets, and
+prevention strategies &mdash; with an emphasis on methods that are reproducible, well-engineered,
+and usable by others.
+</p>
+<div aria-label="Focus areas" class="pillrow">
+<div class="pill"><span class="dot"></span> Statistical genetics</div>
+<div class="pill"><span class="dot"></span> Multi-omics integration</div>
+<div class="pill"><span class="dot"></span> Single-cell &amp; spatial omics</div>
+<div class="pill"><span class="dot"></span> Machine learning for genomics</div>
+<div class="pill"><span class="dot"></span> Causal inference &amp; EHR</div>
+</div>
+<div class="actions">
+<a class="btn primary" href="assets/Qing_Li_CV.pdf" target="_blank" rel="noreferrer">Download CV (PDF)</a>
+<a class="btn" href="#research">Research program</a>
+<a class="btn" href="#projects">Projects &amp; software</a>
+</div>
+<div class="statrow">
+<div class="stat"><b>9+</b><small>years in computational genomics</small></div>
+<div class="stat"><b>16</b><small>peer-reviewed papers</small></div>
+<div class="stat"><b>8</b><small>first / co-first author</small></div>
+<div class="stat"><b>10+</b><small>manuscripts reviewed</small></div>
+</div>
+</div>
+
+<aside class="card hero-side">
+<div class="pi-card">
+<img alt="Qing Li" class="pi-photo" src="assets/qing.jpg"/>
+<div>
+<b>Qing Li, Ph.D.</b>
+<small>Postdoctoral Research Fellow</small>
+</div>
+</div>
+<div class="kv">
+<div><b>Affiliation</b><br/>Division of Epidemiology, Department of Medicine, Vanderbilt University Medical Center</div>
+<div><b>Location</b><br/>2525 West End Ave, Nashville, TN 37203</div>
+<div><b>Email</b><br/><a href="mailto:liqingbioinfo@gmail.com">liqingbioinfo@gmail.com</a><br/><a href="mailto:qing.li@vumc.org">qing.li@vumc.org</a></div>
+</div>
+<div class="actions" style="margin-top:14px;">
+<a class="btn" href="https://github.com/liqingbioinfo" rel="noreferrer" target="_blank">GitHub</a>
+<a class="btn" href="https://orcid.org/0009-0005-1327-4347" rel="noreferrer" target="_blank">ORCID</a>
+<a class="btn" href="https://www.linkedin.com/in/qing-li-84b059194" rel="noreferrer" target="_blank">LinkedIn</a>
+</div>
+</aside>
+</section>
+
+<!-- ===================== NEWS ===================== -->
+<section aria-label="News" class="card section">
+<h2>News <span class="badge">editable</span></h2>
+<div class="grid">
+<div class="mini col-4">
+<h4>In press</h4>
+<p>Multi-ancestry GWAS and TWAS identify new risk loci and genes in inflammatory bowel disease &mdash; <i>Nature Communications</i>.</p>
+</div>
+<div class="mini col-4">
+<h4>Published</h4>
+<p>Tissue-specific transfer learning for functional variant and therapeutic target discovery in breast and prostate cancer &mdash; <i>PLOS Genetics</i>.</p>
+</div>
+<div class="mini col-4">
+<h4>Service</h4>
+<p>Program Committee Member, IEEE BIBM 2026, Dallas, USA.</p>
+</div>
+</div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section class="card section" id="research">
+<h2>Research Program</h2>
+<p>
+My research sits at the intersection of statistical genetics, machine learning, and translational
+oncology. The through-line is methodological: existing association frameworks lose power and
+interpretability when applied to noncoding variation, heterogeneous tissues, and mixed cell
+populations &mdash; so I develop models that recover that signal, then apply them at scale to
+cancer susceptibility and prevention.
+</p>
+<div class="grid">
+
+<div class="mini col-6">
+<h4>1) Statistical genetics &amp; multi-omics integration</h4>
+<p>Integrating GWAS, TWAS, MWAS, pQTL, transcriptomic, epigenomic, proteomic, and EHR data to
+identify susceptibility genes, disease mechanisms, and therapeutic targets.</p>
+<ul class="list">
+<li>Transcriptome- and methylation-wide association studies</li>
+<li>Expression-directed linear mixed models for low-effect variants</li>
+<li>Multi-ancestry association analysis and fine-mapping</li>
+</ul>
+</div>
+
+<div class="mini col-6">
+<h4>2) Single-cell &amp; spatial omics</h4>
+<p>Computational pipelines for GeoMx DSP, CosMx, scRNA-seq, and scATAC-seq to characterize tumor
+initiation, cellular heterogeneity, the tumor microenvironment, and disease progression.</p>
+<ul class="list">
+<li>Cell-type-specific and deconvolution-based association studies</li>
+<li>Spatial transcriptomics processing and tissue mapping</li>
+<li>Regulatory element integration at single-cell resolution</li>
+</ul>
+</div>
+
+<div class="mini col-6">
+<h4>3) Machine learning &amp; functional genomics</h4>
+<p>Machine learning and transfer learning methods that improve functional interpretation of
+noncoding variants, regulatory elements, and disease-gene prioritization.</p>
+<ul class="list">
+<li>Tissue-specific transfer learning for variant prioritization</li>
+<li>Explainable autoencoder representations of transcriptomes</li>
+<li>Sequence models: DNABERT, Enformer</li>
+</ul>
+</div>
+
+<div class="mini col-6">
+<h4>4) Causal inference &amp; precision oncology</h4>
+<p>Genetic colocalization, Mendelian randomization, and EHR-based target trial emulation to
+prioritize therapeutic targets, drug repurposing opportunities, and prevention strategies.</p>
+<ul class="list">
+<li>Colocalization and Mendelian randomization</li>
+<li>IPTW and Cox models for comparative drug effectiveness</li>
+<li>Druggable-proteome screening from pQTL evidence</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- ===================== HIGHLIGHTS ===================== -->
+<section class="card section" id="highlights">
+<h2>Research Highlights <span class="badge">add figures</span></h2>
+<p>Selected figures from recent work. Drop images into <code>assets/</code> and replace the
+placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</code>.</p>
+<div aria-label="Research highlight gallery" class="gallery">
+<div class="gitem"><div class="gph">assets/highlight1.png</div><div class="gcap">Li et al., <i>PLOS Genetics</i> 2026 &mdash; tissue-specific transfer learning</div></div>
+<div class="gitem"><div class="gph">assets/highlight2.png</div><div class="gcap">Li et al., <i>Am J Hum Genet</i> 2026 &mdash; omics + EHR for drug repurposing</div></div>
+<div class="gitem"><div class="gph">assets/highlight3.png</div><div class="gcap">Li et al., <i>Genetics</i> 2024 &mdash; edLMM, Featured Article</div></div>
+</div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="card section" id="projects">
+<h2>Projects &amp; Software</h2>
+<p>Methods I developed and released, plus the pipelines behind them. Replace the repository links
+marked <span class="badge">add link</span> with the public URLs when each repo goes live.</p>
+<div class="grid">
+
+<div class="mini col-4">
+<h4>edLMM <span class="badge">R</span></h4>
+<p>Expression-directed linear mixed model that recovers low-effect genetic variants missed by
+standard GWAS, by using transcriptome information to direct the variance component.
+<i>Genetics</i> Featured Article.</p>
+<p style="margin-top:10px;"><a href="https://github.com/liqingbioinfo" rel="noreferrer" target="_blank">GitHub &rarr;</a> <span class="badge">add link</span></p>
+</div>
+
+<div class="mini col-4">
+<h4>XA4C <span class="badge">Python</span></h4>
+<p>eXplainable representation learning via autoencoders: learns compressed transcriptome
+representations and attributes them back to critical genes, making the latent space
+interpretable rather than a black box.</p>
+<p style="margin-top:10px;"><a href="https://github.com/liqingbioinfo" rel="noreferrer" target="_blank">GitHub &rarr;</a> <span class="badge">add link</span></p>
+</div>
+
+<div class="mini col-4">
+<h4>Tissue-specific transfer learning <span class="badge">Python</span></h4>
+<p>Transfer-learning framework that borrows signal across tissues to prioritize functional
+noncoding variants and therapeutic targets in breast and prostate cancer.</p>
+<p style="margin-top:10px;"><a href="https://github.com/liqingbioinfo" rel="noreferrer" target="_blank">GitHub &rarr;</a> <span class="badge">add link</span></p>
+</div>
+
+<div class="mini col-4">
+<h4>Cell-type-specific MWAS/TWAS <span class="badge">Pipeline</span></h4>
+<p>Deconvolution-based workflow identifying risk CpG sites and genes for colorectal cancer at
+cell-type resolution, from bulk methylation and expression references.</p>
+<p style="margin-top:10px;"><a href="https://doi.org/10.64898/2026.06.11.26355460" rel="noreferrer" target="_blank">Preprint &rarr;</a></p>
+</div>
+
+<div class="mini col-4">
+<h4>pQTL &amp; EHR drug-repurposing framework <span class="badge">Workflow</span></h4>
+<p>Integrates cancer GWAS, large-scale proteomics, and electronic health records &mdash; with IPTW
+and Cox modeling for target trial emulation &mdash; to nominate druggable risk proteins and
+repurposing candidates.</p>
+<p style="margin-top:10px;"><a href="https://pubmed.ncbi.nlm.nih.gov/41338217/" rel="noreferrer" target="_blank">Paper &rarr;</a></p>
+</div>
+
+<div class="mini col-4">
+<h4>Statistical Modelling with Data <span class="badge">Course</span></h4>
+<p>Teaching materials for a two-week advanced course: statistical and neural-network modeling,
+multivariable analysis, and model selection, with hands-on R assignments.</p>
+<p style="margin-top:10px;"><a href="https://github.com/liqingbioinfo/Statistial-Modelling-with-Data" rel="noreferrer" target="_blank">GitHub &rarr;</a></p>
+</div>
+
+</div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="card section" id="skills">
+<h2>Technical Skills</h2>
+<p>Languages, platforms, and domain toolchains I use in production analyses.</p>
+<div class="grid">
+
+<div class="mini col-4">
+<h4>Programming &amp; infrastructure</h4>
+<div class="tagrow">
+<span class="tag">Python</span><span class="tag">R</span><span class="tag">Bash</span>
+<span class="tag">SQL</span><span class="tag">SAS</span><span class="tag">Linux</span>
+<span class="tag">HPC / Slurm</span><span class="tag">Nextflow</span><span class="tag">AWS</span>
+<span class="tag">Git</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span>
+</div>
+</div>
+
+<div class="mini col-4">
+<h4>Deep learning for omics</h4>
+<div class="tagrow">
+<span class="tag">DNABERT</span><span class="tag">Enformer</span><span class="tag">Boltz-2</span>
+<span class="tag">iSTART</span><span class="tag">iSCALE</span><span class="tag">Squidiff</span>
+<span class="tag">Vision transformer</span><span class="tag">FastSurfer</span>
+<span class="tag">Autoencoders</span><span class="tag">Transfer learning</span>
+</div>
+</div>
+
+<div class="mini col-4">
+<h4>Statistical genetics</h4>
+<div class="tagrow">
+<span class="tag">GWAS</span><span class="tag">TWAS</span><span class="tag">MWAS</span>
+<span class="tag">pQTL / eQTL</span><span class="tag">Fine-mapping</span>
+<span class="tag">Linear mixed models</span><span class="tag">Multi-ancestry</span>
+</div>
+</div>
+
+<div class="mini col-4">
+<h4>Single-cell &amp; spatial</h4>
+<div class="tagrow">
+<span class="tag">scRNA-seq</span><span class="tag">scATAC-seq</span>
+<span class="tag">10x Visium</span><span class="tag">NanoString GeoMx</span>
+<span class="tag">CosMx</span><span class="tag">Deconvolution</span>
+</div>
+</div>
+
+<div class="mini col-4">
+<h4>Genomics &amp; NGS</h4>
+<div class="tagrow">
+<span class="tag">GATK</span><span class="tag">Ensembl VEP</span>
+<span class="tag">Germline / somatic calling</span><span class="tag">Bulk RNA-seq</span>
+<span class="tag">DESeq2</span><span class="tag">limma</span><span class="tag">edgeR</span>
+<span class="tag">kallisto / sleuth</span><span class="tag">Proteomics</span>
+</div>
+</div>
+
+<div class="mini col-4">
+<h4>Causal inference &amp; EHR</h4>
+<div class="tagrow">
+<span class="tag">coloc</span><span class="tag">Mendelian randomization</span>
+<span class="tag">IPTW</span><span class="tag">Cox proportional hazards</span>
+<span class="tag">Target trial emulation</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section class="card section" id="publications">
+<h2>Publications</h2>
+<p>First-author and co-first-author work, which is where my methodological contributions sit.
+* denotes joint first authors. The complete record, including collaborative publications, is on
+<a href="https://orcid.org/0009-0005-1327-4347" rel="noreferrer" target="_blank">ORCID</a>.</p>
+
+<h3 class="subhead">First-author and co-first-author</h3>
+<ol class="publist">
+<li>
+<div class="pub-title">Multi-ancestry genome-wide and transcriptome-wide association analyses identify new risk loci and genes in inflammatory bowel disease.</div>
+<div class="pub-authors">Lyu L*, <b>Li Q*</b>, et al.</div>
+<div class="pub-meta"><span class="venue">Nature Communications (in press), 2026</span> &middot; <a href="https://doi.org/10.1101/2025.09.23.25336483" target="_blank" rel="noreferrer">Preprint: medRxiv</a></div>
+<div class="tagrow"><span class="tag">GWAS · TWAS · multi-ancestry</span></div>
+</li>
+<li>
+<div class="pub-title">Tissue-specific transfer learning improves functional variant and therapeutic target discoveries in breast and prostate cancer.</div>
+<div class="pub-authors"><b>Li Q</b>, et al.</div>
+<div class="pub-meta"><span class="venue">PLOS Genetics, 2026</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/42090444/" target="_blank" rel="noreferrer">PMID: 42090444</a></div>
+<div class="tagrow"><span class="tag">Transfer learning · regulatory genomics</span></div>
+</li>
+<li>
+<div class="pub-title">Large-scale integration of omics and electronic health records to identify potential risk protein biomarkers and therapeutic drugs for cancer prevention.</div>
+<div class="pub-authors"><b>Li Q*</b>, Song Q*, Chen Z*, et al.</div>
+<div class="pub-meta"><span class="venue">American Journal of Human Genetics, 2026</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/41338217/" target="_blank" rel="noreferrer">PMID: 41338217</a></div>
+<div class="tagrow"><span class="tag">pQTL · EHR · drug repurposing</span></div>
+</li>
+<li>
+<div class="pub-title">Identifying putative susceptible transcription factors and genes for colorectal cancer: an integrated analysis of large-scale genetic and multi-omics data.</div>
+<div class="pub-authors">Chen Z*, Song Q*, <b>Li Q*</b>, et al.</div>
+<div class="pub-meta"><span class="venue">Nature Communications, 2026</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/41540004/" target="_blank" rel="noreferrer">PMID: 41540004</a></div>
+<div class="tagrow"><span class="tag">Transcription factors · multi-omics</span></div>
+</li>
+<li>
+<div class="pub-title">Autoencoder-transformed transcriptome improves genotype-phenotype association studies.</div>
+<div class="pub-authors"><b>Li Q*</b>, Bian J*, Weeraman D*, et al.</div>
+<div class="pub-meta"><span class="venue">IEEE Trans. Computational Biology and Bioinformatics, 2025</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/40811310/" target="_blank" rel="noreferrer">PMID: 40811310</a></div>
+<div class="tagrow"><span class="tag">Representation learning</span></div>
+</li>
+<li>
+<div class="pub-title">An expression-directed linear mixed model (edLMM) discovering low-effect genetic variants.</div>
+<div class="pub-authors"><b>Li Q*</b>, Bian J*, et al.</div>
+<div class="pub-meta"><span class="venue">Genetics, 2024 — Featured Article</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/38314848/" target="_blank" rel="noreferrer">PMID: 38314848</a></div>
+<div class="tagrow"><span class="tag">Statistical genetics · LMM</span></div>
+</li>
+<li>
+<div class="pub-title">XA4C: eXplainable representation learning via Autoencoders revealing critical genes.</div>
+<div class="pub-authors"><b>Li Q</b>, et al.</div>
+<div class="pub-meta"><span class="venue">PLOS Computational Biology, 2023</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/37782668/" target="_blank" rel="noreferrer">PMID: 37782668</a></div>
+<div class="tagrow"><span class="tag">Explainable AI</span></div>
+</li>
+<li>
+<div class="pub-title">Interaction-integrated linear mixed model reveals the 3D genetic basis underlying autism.</div>
+<div class="pub-authors"><b>Li Q</b>, et al.</div>
+<div class="pub-meta"><span class="venue">Genomics, 2023</span> &middot; <a href="https://pubmed.ncbi.nlm.nih.gov/36758877/" target="_blank" rel="noreferrer">PMID: 36758877</a></div>
+<div class="tagrow"><span class="tag">3D genome · epistasis</span></div>
+</li>
+</ol>
+
+<h3 class="subhead">Under review</h3>
+<ol class="publist">
+<li>
+<div class="pub-title">Deconvolution-based cell-type-specific DNA methylation-wide and transcriptome-wide association studies identify risk CpG sites and genes associated with colorectal cancer risk.</div>
+<div class="pub-authors"><b>Li Q</b>, et al.</div>
+<div class="pub-meta"><span class="venue">Under review, American Journal of Human Genetics</span> &middot; <a href="https://doi.org/10.64898/2026.06.11.26355460" target="_blank" rel="noreferrer">Preprint: medRxiv</a></div>
+<div class="tagrow"><span class="tag">Cell-type-specific · MWAS/TWAS</span></div>
+</li>
+</ol>
+</section>
+
+<!-- ===================== TALKS ===================== -->
+<section class="card section" id="talks">
+<h2>Talks &amp; Presentations</h2>
+<div class="grid">
+<div class="mini col-6">
+<h4>Invited &amp; contributed talks</h4>
+<ul class="list">
+<li>Cell type-specific risk gene discovery in colorectal cancer through single-cell TWAS and regulatory element integration &mdash; <b>ASHG 2025</b>, Boston, MA, Oct 2025.</li>
+<li>Multi-ancestry TWAS on single-cell deconvoluted expression to identify cell-type-specific risk genes for colorectal cancer &mdash; <b>ASHG 2025 Spring Symposium</b>, virtual, Apr 2025.</li>
+<li>Transfer learning promotes identification of credible causal genetic variants in breast cancer &mdash; <b>Joint Statistical Meetings</b>, Toronto, ON, Aug 2023.</li>
+</ul>
+</div>
+<div class="mini col-6">
+<h4>Posters</h4>
+<ul class="list">
+<li>Large-scale integration of omics and EHR to identify risk proteins and therapeutic drugs for human cancers &mdash; <b>VICC 25th Annual Scientific Retreat</b>, Nashville, TN, May 2024.</li>
+<li>Integration of large-scale proteomics and genomics data to discover risk proteins in human cancers &mdash; <b>ASHG 2023</b>, Washington, DC, Nov 2023.</li>
+<li>Transfer learning enables accurate variant prioritization and improves power in TWAS &mdash; <b>BioNet Conference</b>, Calgary, AB, May 2022.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ===================== TEACHING / SERVICE ===================== -->
+<section class="card section" id="teaching">
+<h2>Teaching, Mentoring &amp; Service</h2>
+<div class="grid">
+
+<div class="mini col-6">
+<h4>Teaching</h4>
+<ul class="list">
+<li><b>Instructor</b>, &ldquo;Statistical Modelling with Data&rdquo;, University of Calgary (2023) &mdash; two-week advanced course on statistical and neural-network modeling, multivariable analysis, and model selection. Student satisfaction 7/8.
+<a href="https://github.com/liqingbioinfo/Statistial-Modelling-with-Data" rel="noreferrer" target="_blank">Course materials &rarr;</a></li>
+<li><b>Teaching assistant</b>, &ldquo;Computation for Bioinformatics&rdquo;, University of Calgary (2022) &mdash; statistical modeling and deep learning; guest lecture on transfer learning with a TensorFlow project.</li>
+</ul>
+</div>
+
+<div class="mini col-6">
+<h4>Service to the community</h4>
+<ul class="list">
+<li>Ad hoc reviewer for 10+ manuscripts, including <i>Nature Communications</i>, <i>PLOS Computational Biology</i>, and <i>BMC Bioinformatics</i>.</li>
+<li>Program Committee Member, IEEE International Conference on Bioinformatics and Biomedicine (BIBM) 2026, Dallas, USA.</li>
+<li>Session chair, &ldquo;Advances in Statistical Methods for Electronic Health Records Data&rdquo;, Joint Statistical Meetings 2023, Toronto, Canada.</li>
+</ul>
+</div>
+
+<div class="mini col-6">
+<h4>Education</h4>
+<ul class="list">
+<li><b>Ph.D., Bioinformatics</b> &mdash; University of Calgary, Canada (2018&ndash;2023)</li>
+<li><b>Engineer&rsquo;s Degree (M.Sc. equivalent), Bio-engineering</b> &mdash; University of Technology of Compi&egrave;gne, France (2012&ndash;2015)</li>
+<li><b>B.Sc., Bio-engineering</b> &mdash; Shanghai University, China (2009&ndash;2012)</li>
+</ul>
+</div>
+
+<div class="mini col-6">
+<h4>Industry experience &amp; awards</h4>
+<ul class="list">
+<li><b>Bioinformatician</b>, Shanghai OUTDO Biotech (2017&ndash;2018) &mdash; built routine RNA-seq pipelines and reporting.</li>
+<li><b>Project manager</b>, WuXi AppTec (2016&ndash;2017) &mdash; coordinated PK/PD study design and execution across cross-functional teams.</li>
+<li>Ph.D. Research Excellence Scholarship, Biochemistry &amp; Molecular Biology, University of Calgary (2021); Pre-candidacy award (2020); travel awards (2019).</li>
+<li>Excellent Undergraduate of Shanghai (2014).</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- ===================== COLLABORATIONS ===================== -->
+<section class="card section" id="collaborations">
+<h2>Collaborations <span class="badge">editable</span></h2>
+<p>
+My work is interdisciplinary by construction: method development only becomes useful when it meets
+deep domain data and real clinical questions. These are the groups and resources I work with most
+closely.
+</p>
+<div class="grid">
+
+<div class="mini col-4">
+<h4>Guo Lab &mdash; VUMC</h4>
+<p>Division of Epidemiology, Department of Medicine. Cancer susceptibility genetics, TWAS/PWAS
+methodology, and EHR-linked translational studies in colorectal cancer and adenoma.</p>
+<p style="margin-top:10px;"><a href="https://xingyiguo.github.io/" rel="noreferrer" target="_blank">Lab site &rarr;</a></p>
+</div>
+
+<div class="mini col-4">
+<h4>Long Lab &mdash; University of Calgary</h4>
+<p>Statistical and machine-learning method development: linear mixed models, kernel methods,
+representation learning, and image-mediated association studies.</p>
+</div>
+
+<div class="mini col-4">
+<h4>Vanderbilt-Ingram Cancer Center</h4>
+<p>Clinical and translational oncology collaborations, biospecimen and cohort resources, and the
+annual scientific retreat community.</p>
+</div>
+
+<div class="mini col-4">
+<h4>Developmental biology &amp; imaging</h4>
+<p>Cross-disciplinary analysis support &mdash; single-cell analysis of vascular and neural
+development, and neuroimaging-genetics method work.</p>
+</div>
+
+<div class="mini col-4">
+<h4>Biostatistics &amp; computing</h4>
+<p>Joint work on statistical theory, power analysis, and rare-variant methodology, and on the
+HPC and cloud infrastructure that these analyses run on.</p>
+</div>
+
+<div class="mini col-4">
+<h4>Open to new collaborations</h4>
+<p>I am glad to collaborate on studies needing statistical genetics, single-cell or spatial omics
+analysis, or causal inference with clinical data.
+<a href="#contact">Get in touch &rarr;</a></p>
+</div>
+
+</div>
+</section>
+
+<!-- ===================== SPONSORSHIP ===================== -->
+<section class="card section" id="sponsorship">
+<h2>Sponsorship <span class="badge">under development</span></h2>
+<p>
+This section is under development &mdash; details will be added shortly.
+</p>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="card section" id="contact">
+<h2>Contact</h2>
+<div class="grid">
+<div class="mini col-6">
+<h4>Email</h4>
+<p><a href="mailto:liqingbioinfo@gmail.com">liqingbioinfo@gmail.com</a><br/>
+<a href="mailto:qing.li@vumc.org">qing.li@vumc.org</a></p>
+<p style="margin-top:10px;">I am open to faculty, industry, and collaborative research opportunities
+in computational oncology and statistical genomics.</p>
+</div>
+<div class="mini col-6">
+<h4>Address</h4>
+<p>Division of Epidemiology, Department of Medicine<br/>
+Vanderbilt University Medical Center<br/>
+2525 West End Ave<br/>
+Nashville, TN 37203, USA</p>
+</div>
+</div>
+</section>
+
+</div>
+
+<footer>
+&copy; <script>document.write(new Date().getFullYear());</script> Qing Li &bull; Built with GitHub Pages
+<div class="footlinks">
+<a href="#about">Top</a>
+<a href="assets/Qing_Li_CV.pdf" target="_blank" rel="noreferrer">CV</a>
+<a href="https://github.com/liqingbioinfo" rel="noreferrer" target="_blank">GitHub</a>
+<a href="https://orcid.org/0009-0005-1327-4347" rel="noreferrer" target="_blank">ORCID</a>
+<a href="https://www.linkedin.com/in/qing-li-84b059194" rel="noreferrer" target="_blank">LinkedIn</a>
+</div>
+</footer>
+
+</body>
+</html>
