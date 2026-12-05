@@ -15,8 +15,8 @@
     :root{
       --bg:#f7fafc; --bg2:#eef2ff; --card:#ffffff;
       --text:#0f172a; --muted:#475569; --line:rgba(15,23,42,0.12);
-      --accent:#0d9488; --accent2:#4f46e5;
-      --shadow:0 10px 28px rgba(2,6,23,0.07);
+      --accent:#0f766e; --accent2:#4f46e5;
+      --shadow:0 4px 16px rgba(2,6,23,0.045);
       --radius:14px; --maxw:1180px;
       --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -32,7 +32,7 @@
       --lh-tight: 1.35;
     }
     *{box-sizing:border-box;}
-    html{scroll-behavior:smooth; font-size:16px;}
+    html{scroll-behavior:smooth; font-size:16px; scroll-padding-top:90px;}
     body{
       margin:0; font-family:var(--sans); font-size:var(--fs-body);
       line-height:var(--lh); color:var(--text);
@@ -125,7 +125,7 @@
       display:block; margin-top:2px;}
 
     /* ---------- sections ---------- */
-    .section{margin-top:12px; padding:16px 20px 18px;}
+    .section{margin-top:12px; padding:14px 18px 16px;}
     .section h2{font-size:var(--fs-h2); margin-bottom:6px;}
     .section > p{color:var(--muted); font-size:var(--fs-sm); line-height:var(--lh);}
 
@@ -149,10 +149,12 @@
     .projlist a{white-space:nowrap;}
 
     /* analytic modules: 3 x 2 grid */
-    .modgrid{display:grid; gap:10px; grid-template-columns:repeat(3,1fr); margin-top:10px;}
+    .modgrid{display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:10px;}
     @media (max-width:920px){ .modgrid{grid-template-columns:repeat(2,1fr);} }
     @media (max-width:560px){ .modgrid{grid-template-columns:1fr;} }
-    .mod{display:flex; flex-direction:column;}
+    .mod{display:flex; flex-direction:column; min-width:0;}
+    .mod .list{line-height:1.42;}
+    .mod .list li{margin:3px 0;}
     .mod .tagrow{margin-top:auto; padding-top:8px;}
     .mod-head{display:flex; align-items:center; gap:10px; margin-bottom:2px;}
     .mod-head h4{margin-bottom:0;}
@@ -199,23 +201,59 @@
     .subhead{margin:12px 0 0; font-size:var(--fs-h5); text-transform:uppercase;
       letter-spacing:0.6px; font-weight:800; color:var(--text);}
 
-    /* ---------- gallery ---------- */
-    .gallery{display:grid; gap:10px; grid-template-columns:repeat(12,1fr); margin-top:10px;}
-    .gitem{grid-column:span 4; border-radius:11px; border:1px solid var(--line);
-      overflow:hidden; background:rgba(15,23,42,0.02);}
-    .gitem img{width:100%; height:155px; object-fit:cover; display:block;}
-    .gph{height:155px; display:flex; align-items:center; justify-content:center;
-      text-align:center; padding:12px; color:var(--muted); font-size:var(--fs-xs);
-      font-family:var(--mono); line-height:1.45;
-      background:linear-gradient(135deg, rgba(13,148,136,0.10), rgba(79,70,229,0.10));
-      border-bottom:1px dashed var(--line);}
-    .gcap{padding:7px 10px; color:var(--muted); font-size:var(--fs-xs); line-height:1.35;}
-    @media (max-width:920px){ .gitem{grid-column:span 12;} }
+    /* ---------- research highlights ---------- */
+    .highlight-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px;}
+    .highlight-card{display:flex; flex-direction:column; min-width:0; border:1px solid var(--line);
+      border-radius:11px; overflow:hidden; background:rgba(15,23,42,0.02);}
+    .figure-link{position:relative; display:grid; place-items:center; aspect-ratio: 1.85;
+      overflow:hidden; background:#fff; border-bottom:1px solid var(--line); cursor:zoom-in;}
+    .research-figure{display:block; width:100%; height:100%; min-height:0; object-fit:contain; padding:6px;}
+    .research-figure[hidden],.figure-fallback[hidden]{display:none;}
+    .figure-fallback{font-size:var(--fs-xs); color:var(--muted); padding:12px; text-align:center;}
+    .figure-expand{position:absolute; right:6px; bottom:6px; padding:3px 6px; background:rgba(255,255,255,.94);
+      border:1px solid var(--line); border-radius:5px; font-size:0.68rem; font-weight:650; color:var(--muted);}
+    .figure-fallback:not([hidden]) + .figure-expand{display:none;}
+    .figure-link:hover .figure-expand,.figure-link:focus-visible .figure-expand{color:#0f766e;}
+    .highlight-body{display:flex; flex-direction:column; flex:1; padding:11px 12px 12px; gap:6px;}
+    .highlight-kicker{font-size:var(--fs-h5); text-transform:uppercase; font-weight:800; letter-spacing:.55px; color:#0f766e;}
+    .highlight-body h3{font-size:var(--fs-h4); line-height:1.32;}
+    .highlight-meta{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; color:var(--muted); font-size:var(--fs-xs); line-height:1.3;}
+    .publication-status{border-radius:5px; padding:2px 5px; font-size:0.7rem; font-weight:700;}
+    .publication-status.published{color:#065f46; background:#e6f5ec;}
+    .publication-status.preprint{color:#92400e; background:#fff1db;}
+    .highlight-metric{display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 7px; padding:5px 0;
+      border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+    .highlight-metric strong{font-size:1.45rem; color:#0f766e; line-height:1.1; letter-spacing:-.5px;}
+    .highlight-metric span{font-size:var(--fs-xs); color:var(--muted);}
+    .highlight-list{margin:0; padding-left:15px; line-height:1.43;}
+    .highlight-list li{margin:3px 0;}
+    .highlight-footer{margin-top:auto; padding-top:5px;}
+    .highlight-skills{font-size:var(--fs-xs); line-height:1.35; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px;}
+    .highlight-links{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;}
+    @media (max-width:920px){.highlight-grid{grid-template-columns:1fr;} .figure-link{aspect-ratio:2.1; max-height:250px;} .research-figure{padding:8px;}}
 
     footer{max-width:var(--maxw); margin:18px auto 0; padding:12px 16px; color:var(--muted);
       text-align:center; border-top:1px solid var(--line); font-size:var(--fs-xs);}
     .footlinks{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:5px;}
     .footlinks a{color:var(--muted);}
+    /* Small-screen navigation stays visible without covering content. */
+    :focus-visible{outline:2px solid #0f766e; outline-offset:3px;}
+    .menu a,.tag,.btn{overflow-wrap:anywhere;}
+    @media (max-width:920px){
+      html{scroll-padding-top:118px;}
+      .nav-inner{flex-wrap:wrap; gap:4px; padding:6px 12px;}
+      .menu{flex:1 0 100%; flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:thin;}
+      .menu a{flex:0 0 auto; white-space:nowrap; padding:5px 7px;}
+      .hero{padding-top:8px;}
+    }
+    @media (max-width:560px){
+      .wrap{padding:8px 10px 24px;}
+      .section,.hero-main{padding:13px;}
+      .brand span{font-size:0.7rem;}
+      .highlight-body{padding:10px 11px;}
+      .mini{padding:11px;}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 </head>
 <body>
@@ -232,6 +270,7 @@
 </div>
 <nav aria-label="Primary" class="menu">
 <a href="#about">About</a>
+<a href="#highlights">Highlights</a>
 <a href="#research">Research</a>
 <a href="#projects">Modules</a>
 <a href="#skills">Skills</a>
@@ -259,9 +298,10 @@ that enable multidisciplinary research, accelerate biological discovery and faci
 <div aria-label="Focus areas" class="pillrow">
 <div class="pill"><span class="dot"></span> Statistical Genetics &amp; Causal Inference</div>
 <div class="pill"><span class="dot"></span> Multi-omics Analysis &amp; Integration</div>
+<div class="pill"><span class="dot"></span> Machine Learning &amp; Deep Learning</div>
 <div class="pill"><span class="dot"></span> Therapeutic Target Discovery &amp; Precision Medicine</div>
-<div class="pill"><span class="dot"></span> Bioinformatics Workflows &amp; Computational models Development</div>
-<div class="pill"><span class="dot"></span> Scientific Publications &amp; Grant Development</div>
+<div class="pill"><span class="dot"></span> Bioinformatics Workflows &amp; Computational Tool Development</div>
+<div class="pill"><span class="dot"></span> Scientific Writing &amp; Grant Development</div>
 </div>
 <div class="actions">
 <a class="btn primary" href="assets/Qing_Li_CV.pdf" target="_blank" rel="noreferrer">Download CV (PDF)</a>
@@ -296,6 +336,89 @@ that enable multidisciplinary research, accelerate biological discovery and faci
 <a class="btn" href="https://www.linkedin.com/in/qing-li-84b059194" rel="noreferrer" target="_blank">LinkedIn</a>
 </div>
 </aside>
+</section>
+
+<!-- ===================== HIGHLIGHTS ===================== -->
+<section class="card section" id="highlights" aria-labelledby="highlights-title">
+  <h2 id="highlights-title">Research Highlights</h2>
+  <p>Selected projects spanning statistical genetics, multi-omics integration, translational bioinformatics, and AI-driven regulatory genomics. Select a figure to view it full size.</p>
+  <div class="highlight-grid">
+    <article class="highlight-card" aria-labelledby="highlight-1">
+      <a class="figure-link" href="assets/Figure1.png" target="_blank" rel="noopener noreferrer" aria-label="View scTWAS-CRC study overview full size (opens in a new tab)">
+        <img class="research-figure" src="assets/Figure1.png" alt="scTWAS-CRC study overview" loading="lazy" decoding="async" width="360" height="200" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <span class="figure-fallback" hidden>Figure unavailable</span>
+        <span class="figure-expand" aria-hidden="true">↗ Full size</span>
+      </a>
+      <div class="highlight-body">
+        <div class="highlight-kicker">Project 1</div>
+        <h3 id="highlight-1">Single-cell TWAS of Colorectal Cancer</h3>
+        <div class="highlight-meta"><span class="publication-status preprint">Preprint · Under review</span><span>medRxiv · 2026</span></div>
+        <div class="highlight-metric"><strong>347</strong><span>Candidate susceptibility genes</span></div>
+        <ul class="list highlight-list">
+          <li>Developed a single-cell TWAS framework integrating genomic, transcriptomic and chromatin accessibility data across 16 epithelial populations.</li>
+          <li>Identified 213 novel candidate genes; 74% of the 347 genes were cell-type-specific.</li>
+          <li>Mapped regulatory networks and prioritized therapeutic targets using multi-omics and CRISPR evidence.</li>
+        </ul>
+        <div class="highlight-footer">
+          <div class="highlight-skills">Single-cell omics · Statistical genetics · Regulatory networks</div>
+          <div class="highlight-links">
+            <a class="tag proj" href="https://pubmed.ncbi.nlm.nih.gov/42990668/" target="_blank" rel="noopener noreferrer">Preprint</a>
+            <a class="tag proj" href="https://github.com/liqingbioinfo/scTWAS_in_CRC" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="highlight-card" aria-labelledby="highlight-2">
+      <a class="figure-link" href="assets/Figure2.png" target="_blank" rel="noopener noreferrer" aria-label="View pQTL-EHR framework overview full size (opens in a new tab)">
+        <img class="research-figure" src="assets/Figure2.png" alt="pQTL-EHR framework overview" loading="lazy" decoding="async" width="360" height="200" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <span class="figure-fallback" hidden>Figure unavailable</span>
+        <span class="figure-expand" aria-hidden="true">↗ Full size</span>
+      </a>
+      <div class="highlight-body">
+        <div class="highlight-kicker">Project 2</div>
+        <h3 id="highlight-2">Proteogenomics &amp; EHR for Cancer Drug Repurposing</h3>
+        <div class="highlight-meta"><span class="publication-status published">Published</span><span>American Journal of Human Genetics · 2026</span></div>
+        <div class="highlight-metric"><strong>3.5M+</strong><span>Patients represented in EHR data</span></div>
+        <ul class="list highlight-list">
+          <li>Integrated GWAS of six cancers, plasma proteomics and pharmacological data.</li>
+          <li>Identified 101 colocalized risk-associated proteins, including 36 potentially druggable targets.</li>
+          <li>Emulated target trials using electronic health records to evaluate cancer prevention opportunities.</li>
+        </ul>
+        <div class="highlight-footer">
+          <div class="highlight-skills">Proteogenomics · Causal inference · Real-world evidence</div>
+          <div class="highlight-links">
+            <a class="tag proj" href="https://pubmed.ncbi.nlm.nih.gov/41338217/" target="_blank" rel="noopener noreferrer">PubMed</a>
+            <a class="tag proj" href="https://github.com/liqingbioinfo/PQTL_EHR" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="highlight-card" aria-labelledby="highlight-3">
+      <a class="figure-link" href="assets/Figure3.png" target="_blank" rel="noopener noreferrer" aria-label="View Tissue-specific transfer learning framework full size (opens in a new tab)">
+        <img class="research-figure" src="assets/Figure3.png" alt="Tissue-specific transfer learning framework" loading="lazy" decoding="async" width="360" height="200" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <span class="figure-fallback" hidden>Figure unavailable</span>
+        <span class="figure-expand" aria-hidden="true">↗ Full size</span>
+      </a>
+      <div class="highlight-body">
+        <div class="highlight-kicker">Project 3</div>
+        <h3 id="highlight-3">Tissue-specific Transfer Learning of DNA Foundation Models</h3>
+        <div class="highlight-meta"><span class="publication-status published">Published</span><span>PLOS Genetics · 2026</span></div>
+        <div class="highlight-metric"><strong>632</strong><span>Tissue-specific TF ChIP-seq tracks</span></div>
+        <ul class="list highlight-list">
+          <li>Adapted Enformer through transfer learning for breast and prostate cancer research.</li>
+          <li>Predicted tissue-specific cis-regulatory activity across millions of genetic variants.</li>
+          <li>Improved prioritization of functional variants and candidate cancer susceptibility genes.</li>
+        </ul>
+        <div class="highlight-footer">
+          <div class="highlight-skills">Deep learning · Foundation models · Regulatory genomics</div>
+          <div class="highlight-links">
+            <a class="tag proj" href="https://pubmed.ncbi.nlm.nih.gov/42090444/" target="_blank" rel="noopener noreferrer">PubMed</a>
+            <a class="tag proj" href="https://github.com/liqingbioinfo/Transfer-Learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
 </section>
 
 <!-- ===================== RESEARCH ===================== -->
@@ -394,24 +517,10 @@ that recover that signal, then apply them at scale to cancer susceptibility and 
 </div>
 </section>
 
-<!-- ===================== HIGHLIGHTS ===================== -->
-<section class="card section" id="highlights">
-<h2>Research Highlights <span class="badge">add figures</span></h2>
-<p>Selected figures from recent work. Drop images into <code>assets/</code> and replace the
-placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</code>.</p>
-<div aria-label="Research highlight gallery" class="gallery">
-<div class="gitem"><div class="gph">assets/highlight1.png</div><div class="gcap">Li et al., <i>PLOS Genetics</i> 2026 &mdash; tissue-specific transfer learning</div></div>
-<div class="gitem"><div class="gph">assets/highlight2.png</div><div class="gcap">Li et al., <i>Am J Hum Genet</i> 2026 &mdash; omics + EHR for drug repurposing</div></div>
-<div class="gitem"><div class="gph">assets/highlight3.png</div><div class="gcap">Li et al., <i>Genetics</i> 2024 &mdash; edLMM, Featured Article</div></div>
-</div>
-</section>
-
 <!-- ===================== ANALYTIC MODULES ===================== -->
 <section class="card section" id="projects">
-<h2>Bioinformatic Analytic Modules</h2>
-<p>Analysis pipelines I build and run, grouped by data type. Where a mature, community-maintained
-<a href="https://nf-co.re/pipelines/" target="_blank" rel="noreferrer">nf-core</a> pipeline exists, I use it as the reproducible backbone
-(Nextflow, containerized) and add custom analyses on top; each module also links the methods I developed in that area. <span class="badge">editable</span></p>
+<h2>Bioinformatics Analytical Modules</h2>
+<p>Analytical workflows grouped by data type, with links to representative community-maintained <a href="https://nf-co.re/pipelines/" target="_blank" rel="noreferrer">nf-core</a> pipelines (Nextflow, containerized) and my related research projects.</p>
 <div class="modgrid">
 
 <!-- Module 1 -->
@@ -421,12 +530,11 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 <div><span class="mod-num">Module 1</span><h4>Genomics &amp; Statistical Genetics</h4></div>
 </div>
 <ul class="list">
-<li><strong>Variant calling &amp; QC:</strong> germline and somatic variant processing, sample/SNP quality control</li>
-<li><strong>CNV / SV &amp; annotation:</strong> CNV/SV detection and functional annotation</li>
-<li><strong>GWAS &amp; imputation:</strong> association testing, imputation, population structure correction</li>
-<li><strong>Fine-mapping &amp; PRS:</strong> credible sets, causal variant prioritization, polygenic risk scoring</li>
+<li><strong>Variant calling &amp; QC:</strong> Germline/somatic variants, sample and SNP QC (GATK, DeepVariant)</li>
+<li><strong>CNV/SV &amp; annotation:</strong> Copy-number and structural variants, functional annotation (CNVkit, VEP)</li>
+<li><strong>GWAS &amp; imputation:</strong> Population structure, association testing (PLINK2, REGENIE, SAIGE)</li>
+<li><strong>Fine-mapping &amp; PRS:</strong> Variant prioritization and risk scores (SuSiE, PRS-CS)</li>
 </ul>
-<p class="toolline"><strong>Representative tools:</strong> <a class="tool" href="https://www.cog-genomics.org/plink/2.0/" target="_blank" rel="noreferrer">PLINK2</a>, <a class="tool" href="https://github.com/rgcgithub/regenie" target="_blank" rel="noreferrer">REGENIE</a>, <a class="tool" href="https://github.com/saigegit/SAIGE" target="_blank" rel="noreferrer">SAIGE</a>, <a class="tool" href="https://github.com/google/deepvariant" target="_blank" rel="noreferrer">DeepVariant</a>, <a class="tool" href="https://github.com/broadinstitute/gatk" target="_blank" rel="noreferrer">Mutect2</a>, <a class="tool" href="https://github.com/etal/cnvkit" target="_blank" rel="noreferrer">CNVkit</a>, <a class="tool" href="https://github.com/Illumina/manta" target="_blank" rel="noreferrer">Manta</a>, <a class="tool" href="https://github.com/Ensembl/ensembl-vep" target="_blank" rel="noreferrer">VEP</a>, <a class="tool" href="https://annovar.openbioinformatics.org/" target="_blank" rel="noreferrer">ANNOVAR</a>, <a class="tool" href="https://github.com/stephenslab/susieR" target="_blank" rel="noreferrer">SuSiE</a>, <a class="tool" href="http://www.christianbenner.com/" target="_blank" rel="noreferrer">FINEMAP</a>, <a class="tool" href="https://github.com/getian107/PRScs" target="_blank" rel="noreferrer">PRS-CS</a>, <a class="tool" href="https://github.com/privefl/bigsnpr" target="_blank" rel="noreferrer">LDpred2</a></p>
 <div class="mod-foot">
 <div class="nfrow"><span class="nflabel">My projects</span><a class="tag proj" href="https://github.com/liqingbioinfo/Transfer-Learning" target="_blank" rel="noreferrer" title="PMID 42090444">Transfer Learning</a><a class="tag proj" href="https://github.com/liqingbioinfo/ILMM" target="_blank" rel="noreferrer" title="PMID 38314848, 36758877">ILMM / edLMM</a></div>
 <div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/sarek" target="_blank" rel="noreferrer" title="Germline and somatic variant calling from WGS / WES / panels">nf-core/sarek</a><a class="tag nf" href="https://nf-co.re/raredisease" target="_blank" rel="noreferrer" title="Rare-disease WGS/WES: SNVs, SVs, mitochondrial variants, ranking">nf-core/raredisease</a><a class="tag nf" href="https://nf-co.re/oncoanalyser" target="_blank" rel="noreferrer" title="Comprehensive cancer WGS/WTS analysis (Hartwig toolkit)">nf-core/oncoanalyser</a></div>
@@ -440,12 +548,11 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 <div><span class="mod-num">Module 2</span><h4>Bulk Transcriptomics</h4></div>
 </div>
 <ul class="list">
-<li><strong>RNA-seq processing &amp; differential expression:</strong> alignment / quantification, QC, DE analysis</li>
-<li><strong>Alternative splicing &amp; APA:</strong> isoform-level regulation, splicing and polyadenylation analyses</li>
-<li><strong>circRNA analysis:</strong> circular RNA detection and quantification</li>
-<li><strong>eQTL / sQTL &amp; TWAS:</strong> molecular QTL mapping and transcriptome-wide association analysis</li>
+<li><strong>RNA-seq &amp; differential expression:</strong> Alignment, quantification, QC, DE and pathways (STAR, Salmon, DESeq2)</li>
+<li><strong>Splicing &amp; APA:</strong> Isoform-level regulation (rMATS, LeafCutter, DaPars2)</li>
+<li><strong>Circular RNA:</strong> circRNA detection and quantification (CIRI2)</li>
+<li><strong>QTLs &amp; TWAS:</strong> Molecular QTL mapping and gene–trait association (TensorQTL, PrediXcan, FUSION)</li>
 </ul>
-<p class="toolline"><strong>Representative tools:</strong> <a class="tool" href="https://github.com/alexdobin/STAR" target="_blank" rel="noreferrer">STAR</a>, <a class="tool" href="https://github.com/COMBINE-lab/salmon" target="_blank" rel="noreferrer">Salmon</a>, <a class="tool" href="https://subread.sourceforge.net/" target="_blank" rel="noreferrer">featureCounts</a>, <a class="tool" href="https://bioconductor.org/packages/DESeq2" target="_blank" rel="noreferrer">DESeq2</a>, <a class="tool" href="https://bioconductor.org/packages/edgeR" target="_blank" rel="noreferrer">edgeR</a>, <a class="tool" href="https://bioconductor.org/packages/limma" target="_blank" rel="noreferrer">limma-voom</a>, <a class="tool" href="https://github.com/Xinglab/rmats-turbo" target="_blank" rel="noreferrer">rMATS</a>, <a class="tool" href="https://github.com/davidaknowles/leafcutter" target="_blank" rel="noreferrer">LeafCutter</a>, <a class="tool" href="https://github.com/3UTR/DaPars2" target="_blank" rel="noreferrer">DaPars2</a>, <a class="tool" href="https://sourceforge.net/projects/ciri/" target="_blank" rel="noreferrer">CIRI2</a>, <a class="tool" href="https://github.com/broadinstitute/tensorqtl" target="_blank" rel="noreferrer">TensorQTL</a>, <a class="tool" href="https://github.com/hakyimlab/MetaXcan" target="_blank" rel="noreferrer">PrediXcan</a>, <a class="tool" href="https://github.com/gusevlab/fusion_twas" target="_blank" rel="noreferrer">FUSION</a></p>
 <div class="mod-foot">
 <div class="nfrow"><span class="nflabel">My projects</span><a class="tag proj" href="https://github.com/liqingbioinfo/XA4C" target="_blank" rel="noreferrer" title="PMID 37782668">XA4C</a><a class="tag proj" href="https://github.com/liqingbioinfo/AE-TWAS" target="_blank" rel="noreferrer" title="PMID 40811310">AE-TWAS</a><a class="tag proj" href="https://github.com/liqingbioinfo/sTF-TWAS-CRC" target="_blank" rel="noreferrer" title="PMID 41540004">sTF-TWAS-CRC</a></div>
 <div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/rnaseq" target="_blank" rel="noreferrer" title="Bulk RNA-seq: alignment, quantification, extensive QC">nf-core/rnaseq</a><a class="tag nf" href="https://nf-co.re/differentialabundance" target="_blank" rel="noreferrer" title="Differential expression and gene-set analysis with reporting">nf-core/differentialabundance</a><a class="tag nf" href="https://nf-co.re/rnavar" target="_blank" rel="noreferrer" title="Variant calling from RNA-seq">nf-core/rnavar</a></div>
@@ -459,12 +566,11 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 <div><span class="mod-num">Module 3</span><h4>Epigenomics &amp; Regulatory Genomics</h4></div>
 </div>
 <ul class="list">
-<li><strong>DNA methylation:</strong> array and bisulfite-sequencing analysis</li>
-<li><strong>ChIP-seq / CUT&amp;RUN peak analysis:</strong> peak calling, QC and differential binding</li>
-<li><strong>ATAC-seq &amp; chromatin accessibility:</strong> open chromatin profiling and motif analysis</li>
-<li><strong>Regulatory annotation:</strong> integration of epigenomic signals with genes, TFs and GWAS loci</li>
+<li><strong>DNA methylation:</strong> Array and bisulfite sequencing, differential methylation (ChAMP, Bismark, DSS)</li>
+<li><strong>ChIP-seq / CUT&amp;RUN:</strong> Peak calling and differential binding (MACS3, DiffBind)</li>
+<li><strong>ATAC-seq &amp; motifs:</strong> Chromatin accessibility and TF activity (HOMER, chromVAR)</li>
+<li><strong>Regulatory annotation:</strong> Integrate regulatory elements, genes, TFs and GWAS loci</li>
 </ul>
-<p class="toolline"><strong>Representative tools:</strong> <a class="tool" href="https://bioconductor.org/packages/ChAMP" target="_blank" rel="noreferrer">ChAMP</a>, <a class="tool" href="https://github.com/FelixKrueger/Bismark" target="_blank" rel="noreferrer">Bismark</a>, <a class="tool" href="https://github.com/al2na/methylKit" target="_blank" rel="noreferrer">methylKit</a>, <a class="tool" href="https://bioconductor.org/packages/DSS" target="_blank" rel="noreferrer">DSS</a>, <a class="tool" href="https://github.com/BenLangmead/bowtie2" target="_blank" rel="noreferrer">Bowtie2</a>, <a class="tool" href="https://github.com/macs3-project/MACS" target="_blank" rel="noreferrer">MACS2/3</a>, <a class="tool" href="https://bioconductor.org/packages/DiffBind" target="_blank" rel="noreferrer">DiffBind</a>, <a class="tool" href="https://github.com/jsh58/Genrich" target="_blank" rel="noreferrer">Genrich</a>, <a class="tool" href="http://homer.ucsd.edu/homer/" target="_blank" rel="noreferrer">HOMER</a>, <a class="tool" href="https://github.com/GreenleafLab/chromVAR" target="_blank" rel="noreferrer">chromVAR</a></p>
 <div class="mod-foot">
 <div class="nfrow"><span class="nflabel">My projects</span><a class="tag proj" href="https://github.com/liqingbioinfo/Decov-MeWAS" target="_blank" rel="noreferrer" title="PMID 42326801">Deconv-MeWAS</a></div>
 <div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/methylseq" target="_blank" rel="noreferrer" title="Bisulfite / EM-seq methylation: Bismark or bwa-meth">nf-core/methylseq</a><a class="tag nf" href="https://nf-co.re/chipseq" target="_blank" rel="noreferrer" title="ChIP-seq alignment, peak calling, QC, differential binding">nf-core/chipseq</a><a class="tag nf" href="https://nf-co.re/atacseq" target="_blank" rel="noreferrer" title="ATAC-seq alignment, peak calling, QC">nf-core/atacseq</a></div>
@@ -478,12 +584,11 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 <div><span class="mod-num">Module 4</span><h4>Single-cell RNA Analysis</h4></div>
 </div>
 <ul class="list">
-<li><strong>Preprocessing, clustering &amp; integration:</strong> QC, normalization, batch correction, clustering</li>
-<li><strong>Cell annotation:</strong> automated and marker-based cell-type annotation</li>
-<li><strong>Cell-state dynamics &amp; communication:</strong> trajectory / RNA velocity and ligand&ndash;receptor analysis</li>
-<li><strong>Regulatory programs &amp; differential analysis:</strong> regulons, pathway activity, pseudobulk DE, compositional change</li>
+<li><strong>Processing &amp; integration:</strong> QC, doublet detection, normalization, clustering and batch correction (Seurat, Scanpy, Harmony, scVI)</li>
+<li><strong>Cell annotation:</strong> Marker- and reference-based typing (SingleR, CellTypist)</li>
+<li><strong>Cell dynamics &amp; interactions:</strong> Trajectories, RNA velocity and ligand–receptor inference (Monocle3, scVelo, CellChat)</li>
+<li><strong>Differential &amp; regulatory analysis:</strong> Pseudobulk DE, cell abundance, pathways and regulons (SCENIC, decoupleR)</li>
 </ul>
-<p class="toolline"><strong>Representative tools:</strong> <a class="tool" href="https://github.com/satijalab/seurat" target="_blank" rel="noreferrer">Seurat</a>, <a class="tool" href="https://github.com/scverse/scanpy" target="_blank" rel="noreferrer">Scanpy</a>, <a class="tool" href="https://github.com/immunogenomics/harmony" target="_blank" rel="noreferrer">Harmony</a>, <a class="tool" href="https://github.com/scverse/scvi-tools" target="_blank" rel="noreferrer">scVI</a>, <a class="tool" href="https://bioconductor.org/packages/SingleR" target="_blank" rel="noreferrer">SingleR</a>, <a class="tool" href="https://github.com/Teichlab/celltypist" target="_blank" rel="noreferrer">CellTypist</a>, <a class="tool" href="https://github.com/cole-trapnell-lab/monocle3" target="_blank" rel="noreferrer">Monocle3</a>, <a class="tool" href="https://github.com/theislab/scvelo" target="_blank" rel="noreferrer">scVelo</a>, <a class="tool" href="https://github.com/jinworks/CellChat" target="_blank" rel="noreferrer">CellChat</a>, <a class="tool" href="https://github.com/saezlab/liana-py" target="_blank" rel="noreferrer">LIANA</a>, <a class="tool" href="https://github.com/aertslab/pySCENIC" target="_blank" rel="noreferrer">SCENIC</a>, <a class="tool" href="https://github.com/saezlab/decoupleR" target="_blank" rel="noreferrer">decoupleR</a></p>
 <div class="mod-foot">
 <div class="nfrow"><span class="nflabel">My projects</span><a class="tag proj" href="https://github.com/XingyiGuo/scTWAS_in_CRC" target="_blank" rel="noreferrer" title="PMID 42990668">scTWAS-CRC</a></div>
 <div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/scrnaseq" target="_blank" rel="noreferrer" title="Single-cell RNA-seq preprocessing: Cell Ranger, STARsolo, alevin-fry, kallisto|bustools">nf-core/scrnaseq</a><a class="tag nf" href="https://nf-co.re/scnanoseq" target="_blank" rel="noreferrer" title="Single-cell long-read (nanopore) RNA-seq">nf-core/scnanoseq</a></div>
@@ -497,15 +602,15 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 <div><span class="mod-num">Module 5</span><h4>Spatial Transcriptomics &amp; Proteomics</h4></div>
 </div>
 <ul class="list">
-<li><strong>Preprocessing, QC &amp; segmentation:</strong> platform-specific processing, image analysis and cell segmentation</li>
-<li><strong>Cell annotation &amp; deconvolution:</strong> cell typing for single-cell-resolution and spot-based platforms</li>
-<li><strong>Spatial organization &amp; interactions:</strong> spatial domains, SVGs, tissue architecture, niches and cell&ndash;cell communication</li>
-<li><strong>Differential, functional &amp; integrative analysis:</strong> differential expression/protein analysis, pathway activity, biomarker discovery, RNA&ndash;protein integration and visualization</li>
+<li><strong>Platforms:</strong> Visium/HD, Xenium, CosMx, GeoMx DSP, CODEX, IMC</li>
+<li><strong>Processing &amp; segmentation:</strong> QC, normalization, imaging (Space Ranger, GeomxTools, Cellpose)</li>
+<li><strong>Cell annotation &amp; deconvolution:</strong> Seurat, CellTypist, cell2location, RCTD</li>
+<li><strong>Spatial organization &amp; interactions:</strong> Domains, SVGs, niches and cell interactions (BANKSY, Squidpy, imcRtools, LIANA+)</li>
+<li><strong>Differential &amp; integrative analysis:</strong> Patient-level differential expression/abundance, pathways, RNA–protein integration and mapping (SpatialData)</li>
 </ul>
-<p class="toolline"><strong>Representative platforms/tools:</strong> Visium/HD, Xenium, CosMx, GeoMx DSP, MERFISH, CODEX, IMC, MIBI; <a class="tool" href="https://www.10xgenomics.com/support/software/space-ranger" target="_blank" rel="noreferrer">Space Ranger</a>, <a class="tool" href="https://www.10xgenomics.com/support/software/xenium-ranger" target="_blank" rel="noreferrer">Xenium Ranger</a>, <a class="tool" href="https://bioconductor.org/packages/GeomxTools" target="_blank" rel="noreferrer">GeomxTools</a>, <a class="tool" href="https://github.com/MouseLand/cellpose" target="_blank" rel="noreferrer">Cellpose</a>, <a class="tool" href="https://github.com/kharchenkolab/Baysor" target="_blank" rel="noreferrer">Baysor</a>, <a class="tool" href="https://github.com/satijalab/seurat" target="_blank" rel="noreferrer">Seurat</a>, <a class="tool" href="https://github.com/scverse/scanpy" target="_blank" rel="noreferrer">Scanpy</a>, <a class="tool" href="https://github.com/BayraktarLab/cell2location" target="_blank" rel="noreferrer">cell2location</a>, <a class="tool" href="https://github.com/dmcable/spacexr" target="_blank" rel="noreferrer">RCTD</a>, <a class="tool" href="https://github.com/edward130603/BayesSpace" target="_blank" rel="noreferrer">BayesSpace</a>, <a class="tool" href="https://github.com/scverse/squidpy" target="_blank" rel="noreferrer">Squidpy</a>, <a class="tool" href="https://github.com/drieslab/Giotto" target="_blank" rel="noreferrer">Giotto</a>, <a class="tool" href="https://github.com/saezlab/liana-py" target="_blank" rel="noreferrer">LIANA+</a>, <a class="tool" href="https://github.com/scverse/spatialdata" target="_blank" rel="noreferrer">SpatialData</a></p>
 <div class="mod-foot">
 <div class="nfrow"><span class="nflabel">My projects</span><a class="tag proj" href="https://github.com/XingyiGuo/scTWAS_in_CRC" target="_blank" rel="noreferrer" title="PMID 42990668">scTWAS-CRC</a><a class="tag proj" href="https://github.com/liqingbioinfo/PWAS_SpatialPro_in_CRC" target="_blank" rel="noreferrer" title="PWAS and spatial proteomics in CRC">PWAS / Spatial Protein</a></div>
-<div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/sopa" target="_blank" rel="noreferrer" title="Technology-invariant spatial omics: Xenium, Visium HD, CosMx, MERSCOPE, multiplex imaging">nf-core/sopa</a><a class="tag nf" href="https://nf-co.re/spatialxe" target="_blank" rel="noreferrer" title="10x Xenium processing and segmentation">nf-core/spatialxe</a><a class="tag nf" href="https://nf-co.re/spatialvi" target="_blank" rel="noreferrer" title="10x Visium spatial transcriptomics (pre-1.0 release)">nf-core/spatialvi</a><a class="tag nf" href="https://nf-co.re/mcmicro" target="_blank" rel="noreferrer" title="Multiplexed whole-slide imaging: stitching, segmentation, quantification">nf-core/mcmicro</a></div>
+<div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/sopa" target="_blank" rel="noreferrer" title="Technology-invariant spatial omics: Xenium, Visium HD, CosMx, MERSCOPE, multiplex imaging">nf-core/sopa</a><a class="tag nf" href="https://nf-co.re/spatialaxe" target="_blank" rel="noreferrer" title="10x Xenium processing and segmentation">nf-core/spatialaxe</a><a class="tag nf" href="https://nf-co.re/spatialvi" target="_blank" rel="noreferrer" title="10x Visium spatial transcriptomics">nf-core/spatialvi</a><a class="tag nf" href="https://nf-co.re/mcmicro" target="_blank" rel="noreferrer" title="Multiplexed whole-slide imaging: stitching, segmentation, quantification">nf-core/mcmicro</a></div>
 </div>
 </div>
 
@@ -516,12 +621,10 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 <div><span class="mod-num">Module 6</span><h4>Therapeutic Targets, Drugs &amp; EHR</h4></div>
 </div>
 <ul class="list">
-<li><strong>Causal inference &amp; colocalization:</strong> Mendelian randomization and multi-omic causal prioritization</li>
-<li><strong>Target prioritization:</strong> pQTL-based and integrative target discovery</li>
-<li><strong>Drug repurposing &amp; druggability:</strong> linking targets to compounds and therapeutic opportunities</li>
-<li><strong>EHR-based validation:</strong> target trial emulation, survival analysis and real-world evidence</li>
+<li><strong>Causal inference &amp; targets:</strong> Colocalization, Mendelian randomization and pQTL-based prioritization (coloc, TwoSampleMR)</li>
+<li><strong>Druggability &amp; repurposing:</strong> Target–drug mapping and perturbation signatures (Open Targets, ChEMBL, CMap/L1000)</li>
+<li><strong>EHR &amp; real-world evidence:</strong> Cohort design, target trial emulation, IPTW and survival analysis</li>
 </ul>
-<p class="toolline"><strong>Representative tools/resources:</strong> <a class="tool" href="https://github.com/MRCIEU/TwoSampleMR" target="_blank" rel="noreferrer">TwoSampleMR</a>, <a class="tool" href="https://github.com/chr1swallace/coloc" target="_blank" rel="noreferrer">coloc</a>, UKB-PPP, deCODE, <a class="tool" href="https://platform.opentargets.org/" target="_blank" rel="noreferrer">Open Targets</a>, <a class="tool" href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noreferrer">ChEMBL</a>, <a class="tool" href="https://dgidb.org/" target="_blank" rel="noreferrer">DGIdb</a>, <a class="tool" href="https://clue.io/" target="_blank" rel="noreferrer">CMap/L1000</a>, IPTW, Cox models</p>
 <div class="mod-foot">
 <div class="nfrow"><span class="nflabel">My projects</span><a class="tag proj" href="https://github.com/liqingbioinfo/PQTL_EHR" target="_blank" rel="noreferrer" title="PMID 41338217">PQTL-EHR</a></div>
 <div class="nfrow"><span class="nflabel">nf-core pipelines</span><a class="tag nf" href="https://nf-co.re/drugresponseeval" target="_blank" rel="noreferrer" title="Benchmarking drug-response prediction models">nf-core/drugresponseeval</a></div>
@@ -737,7 +840,7 @@ placeholder blocks below with <code>&lt;img src="assets/highlight1.png"/&gt;</co
 
 <!-- ===================== COLLABORATIONS ===================== -->
 <section class="card section" id="collaborations">
-<h2>Collaborations <span class="badge">editable</span></h2>
+<h2>Collaborations</h2>
 <p>
 My work is interdisciplinary by construction: method development only becomes useful when it meets
 deep domain data and real clinical questions. These are the groups and resources I work with most
