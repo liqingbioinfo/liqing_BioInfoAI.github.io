@@ -165,7 +165,7 @@
 <div aria-hidden="true" class="logo">QL</div>
 <div>
 <strong>Qing Li, Ph.D.</strong>
-<span>Computational oncology &bull; Statistical genetics &bull; Multi-omics &bull; AI</span>
+<span>Computational oncology &bull; Multi-omics &bull; AI &bull; Causal Inference</span>
 </div>
 </div>
 <nav aria-label="Primary" class="menu">
@@ -177,8 +177,6 @@
 <a href="#talks">Talks</a>
 <a href="#teaching">Teaching</a>
 <a href="#collaborations">Collaborations</a>
-<a href="#sponsorship">Sponsorship</a>
-<a href="#contact">Contact</a>
 </nav>
 </div>
 </div>
@@ -189,7 +187,6 @@
 <section class="hero" id="about">
 <div class="card hero-main">
 <h1>Qing <span style="background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Li</span>, Ph.D.</h1>
-<p class="role"> Senior Postdoctoral Research Fellow &middot; PhD bioinformatics specializations</p>
 <p class="subtitle">
 I am a computational biologist passionate about deciphering the molecular mechanisms of human disease through data. 
 My expertise spans statistical genetics, bioinformatics, machine learning, and the integration of bulk, single-cell 
@@ -200,10 +197,9 @@ that enable multidisciplinary research, accelerate biological discovery and faci
 <div aria-label="Focus areas" class="pillrow">
 <div class="pill"><span class="dot"></span> Statistical Genetics &amp; Causal Inference</div>
 <div class="pill"><span class="dot"></span> Multi-omics Analysis &amp; Integration</div>
-<div class="pill"><span class="dot"></span> Machine Learning &amp; Deep Learning</div>
 <div class="pill"><span class="dot"></span> Therapeutic Target Discovery &amp; Precision Medicine</div>
-<div class="pill"><span class="dot"></span> Bioinformatics Workflows &amp; Computational Tool Development</div>
-<div class="pill"><span class="dot"></span> Scientific Writing &amp; Grant Development</div>
+<div class="pill"><span class="dot"></span> Bioinformatics Workflows &amp; Computational models Development</div>
+<div class="pill"><span class="dot"></span> Scientific Publications &amp; Grant Development</div>
 </div>
 <div class="actions">
 <a class="btn primary" href="assets/Qing_Li_CV.pdf" target="_blank" rel="noreferrer">Download CV (PDF)</a>
@@ -211,10 +207,10 @@ that enable multidisciplinary research, accelerate biological discovery and faci
 <a class="btn" href="#projects">Projects &amp; software</a>
 </div>
 <div class="statrow">
-<div class="stat"><b>9+</b><small>years in computational genomics</small></div>
+<div class="stat"><b>9+</b><small>years in bioinformatics analyses</small></div>
 <div class="stat"><b>16</b><small>peer-reviewed papers</small></div>
 <div class="stat"><b>8</b><small>first / co-first author</small></div>
-<div class="stat"><b>10+</b><small>manuscripts reviewed</small></div>
+<div class="stat"><b>20+</b><small>manuscripts reviewed</small></div>
 </div>
 </div>
 
@@ -224,12 +220,13 @@ that enable multidisciplinary research, accelerate biological discovery and faci
 <div>
 <b>Qing Li, Ph.D.</b>
 <small>Postdoctoral Research Fellow</small>
+<small>PhD bioinformatics specializations</small>
 </div>
 </div>
 <div class="kv">
 <div><b>Affiliation</b><br/>Division of Epidemiology, Department of Medicine, Vanderbilt University Medical Center</div>
 <div><b>Location</b><br/>2525 West End Ave, Nashville, TN 37203</div>
-<div><b>Email</b><br/><a href="mailto:liqingbioinfo@gmail.com">liqingbioinfo@gmail.com</a><br/><a href="mailto:qing.li@vumc.org">qing.li@vumc.org</a></div>
+<div><b>Email</b><br/><a href="mailto:liqingbioinfo@gmail.com">liqingbioinfo@gmail.com</a><br/><a href="mailto:liqingaibio@gmail.com">liqingaibio@gmail.com</a></div>
 </div>
 <div class="actions" style="margin-top:14px;">
 <a class="btn" href="https://github.com/liqingbioinfo" rel="noreferrer" target="_blank">GitHub</a>
@@ -239,81 +236,154 @@ that enable multidisciplinary research, accelerate biological discovery and faci
 </aside>
 </section>
 
-<!-- ===================== NEWS ===================== -->
-<section aria-label="News" class="card section">
-<h2>News <span class="badge">editable</span></h2>
-<div class="grid">
-<div class="mini col-4">
-<h4>In press</h4>
-<p>Multi-ancestry GWAS and TWAS identify new risk loci and genes in inflammatory bowel disease &mdash; <i>Nature Communications</i>.</p>
-</div>
-<div class="mini col-4">
-<h4>Published</h4>
-<p>Tissue-specific transfer learning for functional variant and therapeutic target discovery in breast and prostate cancer &mdash; <i>PLOS Genetics</i>.</p>
-</div>
-<div class="mini col-4">
-<h4>Service</h4>
-<p>Program Committee Member, IEEE BIBM 2026, Dallas, USA.</p>
-</div>
-</div>
-</section>
-
 <!-- ===================== RESEARCH ===================== -->
 <section class="card section" id="research">
-<h2>Research Program</h2>
+<h2>Research Projects</h2>
 <p>
-My research sits at the intersection of statistical genetics, machine learning, and translational
-oncology. The through-line is methodological: existing association frameworks lose power and
-interpretability when applied to noncoding variation, heterogeneous tissues, and mixed cell
+I lead multiple reesarch projects the intersection of statistical genetics, machine learning, and translational
+oncology. 8 first author/co-first author publications The through-line is methodological: existing association frameworks 
+lose power and interpretability when applied to noncoding variation, heterogeneous tissues, and mixed cell
 populations &mdash; so I develop models that recover that signal, then apply them at scale to
 cancer susceptibility and prevention.
 </p>
 <div class="grid">
 
 <div class="mini col-6">
-<h4>1) Statistical genetics &amp; multi-omics integration</h4>
-<p>Integrating GWAS, TWAS, MWAS, pQTL, transcriptomic, epigenomic, proteomic, and EHR data to
-identify susceptibility genes, disease mechanisms, and therapeutic targets.</p>
-<ul class="list">
-<li>Transcriptome- and methylation-wide association studies</li>
-<li>Expression-directed linear mixed models for low-effect variants</li>
-<li>Multi-ancestry association analysis and fine-mapping</li>
-</ul>
+<div class="mini col-6">
+  <h4>1) Single-cell &amp; Spatial Omics</h4>
+
+  <p>
+    Computational pipelines for GeoMx DSP, CosMx, scRNA-seq,
+    and scATAC-seq to characterize tumor initiation, cellular
+    heterogeneity, tissue architecture, and disease progression.
+  </p>
+
+  <ul class="list">
+    <li>Cell-type-specific disease gene discovery through statistical modelling and causal inference</li>
+    <li>Spatial transcriptomic and proteomic data processing and integration</li>
+    <li>Cell-type deconvolution of bulk transcriptomic and epigenomic data</li>
+    <li>Gene regulatory network modelling at single-cell resolution</li>
+  </ul>
+
+  <h5>Selected Projects &amp; Repositories</h5>
+
+  <ul class="list">
+    <li>
+      <strong>scTWAS-CRC</strong> — Single-cell transcriptome-wide
+      association analysis integrating genetic, single-cell,
+      and spatial omics data to identify cell-type-specific
+      cancer susceptibility genes and therapeutic targets.
+      [<a href="https://pubmed.ncbi.nlm.nih.gov/42990668/" target="_blank">Preprint</a>]
+      [<a href="https://github.com/liqingbioinfo/scTWAS_in_CRC" target="_blank">GitHub</a>]
+    </li>
+
+    <li>
+      <strong>Deconv-MeWAS</strong> — Cell-type deconvolution
+      and integrative analysis of bulk DNA methylation,
+      transcriptomic, and genetic data to uncover
+      cell-type-specific disease mechanisms.
+      [<a href="https://pubmed.ncbi.nlm.nih.gov/42326801/" target="_blank">Preprint</a>]
+      [<a href="https://github.com/liqingbioinfo/Decov-MeWAS" target="_blank">GitHub</a>]
+    </li>
+  </ul>
 </div>
 
 <div class="mini col-6">
-<h4>2) Single-cell &amp; spatial omics</h4>
-<p>Computational pipelines for GeoMx DSP, CosMx, scRNA-seq, and scATAC-seq to characterize tumor
-initiation, cellular heterogeneity, the tumor microenvironment, and disease progression.</p>
-<ul class="list">
-<li>Cell-type-specific and deconvolution-based association studies</li>
-<li>Spatial transcriptomics processing and tissue mapping</li>
-<li>Regulatory element integration at single-cell resolution</li>
-</ul>
+  <h4>2) Multi-omics Integration, Causal Inference &amp; Therapeutic Target Discovery</h4>
+  <p>
+    Integrative computational frameworks combining genetic, multi-omics,
+    pharmacological, and electronic health record (EHR) data to identify
+    disease susceptibility genes, prioritize therapeutic targets, and
+    evaluate drug repurposing opportunities.
+  </p>
+  <ul class="list">
+    <li>Multi-omics integration and genetically informed disease-gene prioritization</li>
+    <li>Causal inference: genetic colocalization and Mendelian randomization</li>
+    <li>Druggable-proteome screening and therapeutic target prioritization</li>
+    <li>EHR-based target trial emulation using inverse probability of treatment weighting and Cox regression</li>
+  </ul>
+  <h5>Selected Projects &amp; Repositories</h5>
+  <ul class="list">
+    <li>
+      <a href="https://github.com/liqingbioinfo/PQTL_EHR" target="_blank" rel="noopener noreferrer">
+        <strong>PQTL-EHR</strong>
+      </a> — Proteome-wide therapeutic target discovery and EHR-based evaluation of drug repurposing opportunities.
+    </li>
+    <li>
+      <a href="https://github.com/liqingbioinfo/sTF-TWAS-CRC" target="_blank" rel="noopener noreferrer">
+        <strong>sTF-TWAS-CRC</strong>
+      </a> — Integrative regulatory genomics and transcriptome-wide association analysis for colorectal cancer susceptibility.
+    </li>
+    <li>
+      <a href="https://github.com/XingyiGuo/IBD_genetics" target="_blank" rel="noopener noreferrer">
+        <strong>IBD Genetics</strong>
+      </a> — Multi-ancestry genetic analyses and integrative functional genomics for inflammatory bowel disease.
+    </li>
+  </ul>
 </div>
 
 <div class="mini col-6">
-<h4>3) Machine learning &amp; functional genomics</h4>
-<p>Machine learning and transfer learning methods that improve functional interpretation of
-noncoding variants, regulatory elements, and disease-gene prioritization.</p>
-<ul class="list">
-<li>Tissue-specific transfer learning for variant prioritization</li>
-<li>Explainable autoencoder representations of transcriptomes</li>
-<li>Sequence models: DNABERT, Enformer</li>
-</ul>
+  <h4>3) Machine Learning, Explainable AI &amp; Functional Genomics</h4>
+  <p>
+    Development and adaptation of machine learning methods to extract
+    biologically meaningful insights from complex omics data, interpret
+    regulatory variants, and improve disease-gene discovery.
+  </p>
+
+  <ul class="list">
+    <li>Genomic foundation models and tissue-specific transfer learning</li>
+    <li>Explainable AI and unsupervised representation learning</li>
+    <li>Deep learning-enhanced statistical genetics</li>
+    <li>Customized machine learning workflows for biological research</li>
+  </ul>
+
+  <h5>Selected Projects &amp; Repositories</h5>
+
+  <ul class="list">
+    <li>
+      <a href="https://github.com/liqingbioinfo/XA4C" target="_blank" rel="noopener noreferrer">
+        <strong>XA4C</strong>
+      </a> — Explainable machine learning for high-dimensional omics data interpretation and biological discovery.
+    </li>
+
+    <li>
+      <a href="https://github.com/liqingbioinfo/Transfer-Learning" target="_blank" rel="noopener noreferrer">
+        <strong>Transfer Learning</strong>
+      </a> — Tissue-specific adaptation of genomic foundation models for functional variant interpretation and therapeutic target discovery.
+    </li>
+
+    <li>
+      <a href="https://github.com/liqingbioinfo/AE-TWAS" target="_blank" rel="noopener noreferrer">
+        <strong>AE-TWAS</strong>
+      </a> — Deep learning-enhanced transcriptomic analysis for genetic association mapping and disease susceptibility gene discovery.
+    </li>
+  </ul>
 </div>
+
 
 <div class="mini col-6">
-<h4>4) Causal inference &amp; precision oncology</h4>
-<p>Genetic colocalization, Mendelian randomization, and EHR-based target trial emulation to
-prioritize therapeutic targets, drug repurposing opportunities, and prevention strategies.</p>
-<ul class="list">
-<li>Colocalization and Mendelian randomization</li>
-<li>IPTW and Cox models for comparative drug effectiveness</li>
-<li>Druggable-proteome screening from pQTL evidence</li>
-</ul>
-</div>
+  <h4>4) Statistical Genetics &amp; Multi-omics Integration</h4>
+  <p>Statistical modelling and multi-omics integration for
+     genotype–phenotype association mapping.</p>
+  <ul class="list">
+    <li>Transcriptome- and methylation-wide association studies</li>
+    <li>Biologically informed linear mixed models</li>
+    <li>Multi-ancestry association analysis and fine-mapping</li>
+  </ul>
+  <h5>Selected Projects &amp; Repositories</h5>
+  <ul class="list">
+    <li>
+      <a href="https://github.com/liqingbioinfo/sTF-TWAS-CRC" target="_blank">
+        <strong>sTF-TWAS-CRC</strong>
+      </a> — Mixed models and TWAS for CRC risk-associated transcription factors.
+    </li>
 
+    <li>
+      <a href="https://github.com/liqingbioinfo/ILMM" target="_blank">
+        <strong>ILMM &amp; edLMM</strong>
+      </a> — Biologically informed mixed models for genetic association mapping.
+    </li>
+  </ul>
 </div>
 </section>
 
@@ -636,35 +706,6 @@ analysis, or causal inference with clinical data.
 <a href="#contact">Get in touch &rarr;</a></p>
 </div>
 
-</div>
-</section>
-
-<!-- ===================== SPONSORSHIP ===================== -->
-<section class="card section" id="sponsorship">
-<h2>Sponsorship <span class="badge">under development</span></h2>
-<p>
-This section is under development &mdash; details will be added shortly.
-</p>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
-<section class="card section" id="contact">
-<h2>Contact</h2>
-<div class="grid">
-<div class="mini col-6">
-<h4>Email</h4>
-<p><a href="mailto:liqingbioinfo@gmail.com">liqingbioinfo@gmail.com</a><br/>
-<a href="mailto:qing.li@vumc.org">qing.li@vumc.org</a></p>
-<p style="margin-top:10px;">I am open to faculty, industry, and collaborative research opportunities
-in computational oncology and statistical genomics.</p>
-</div>
-<div class="mini col-6">
-<h4>Address</h4>
-<p>Division of Epidemiology, Department of Medicine<br/>
-Vanderbilt University Medical Center<br/>
-2525 West End Ave<br/>
-Nashville, TN 37203, USA</p>
-</div>
 </div>
 </section>
 
